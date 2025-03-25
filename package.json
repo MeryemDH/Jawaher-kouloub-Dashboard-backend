@@ -1,0 +1,24 @@
+{
+  "name": "be-admin-dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www" ,
+    "server": "nodemon ./bin/www"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^16.4.7",
+    "express": "~4.16.1",
+    "morgan": "~1.9.1",
+    "mysql2": "^3.14.0",
+    "passport-jwt": "^4.0.1",
+    "sequelize": "^6.37.6",
+    "validator": "^13.15.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
