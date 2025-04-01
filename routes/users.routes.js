@@ -8,6 +8,6 @@ var router = express.Router();
 /*login route*/
 router.post('/login',Login );
 /*get one profile route */
-router.get('/profile',passport.authenticate('jwt', { session: false }),inRole(ROLES.ADMIN),FindSingleProfile)
+//router.get('/profile',passport.authentixcate('jwt', { session: false }),inRole(ROLES.ADMIN),FindSingleProfile)
 
 module.exports = router;
