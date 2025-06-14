@@ -1,9 +1,12 @@
 var express = require('express');
 var path = require('path');
+
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var usersroutes = require('./routes/users.routes');
+var categoriesroutes = require('./routes/categories.routes');
+
 const sequelize = require("./BDconnection");
 require('./models/users.models') ;
 require('dotenv').config();
@@ -29,5 +32,6 @@ app.use(passport.initialize());
 require('./security/passport')(passport) ;
 
 app.use('/api', usersroutes);
+app.use('/api/categories',categoriesroutes);
 
 module.exports = app;
