@@ -35,7 +35,7 @@ const Login = async (req, res) => {
                 role: user.role
             },
             process.env.PRIVATE_KEY,
-            { expiresIn: '8h' }
+            { expiresIn: '12h' }
         );
 
         return res.status(200).json({

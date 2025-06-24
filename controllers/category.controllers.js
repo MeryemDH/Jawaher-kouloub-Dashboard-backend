@@ -53,15 +53,15 @@ const { Op } = require("sequelize");
 
   const InsertCategory=async(req , res) =>{
   try {
-    const {name,description,metaDescription,metaTitle,etat}= req.body ;
-    if(name){
-      
-      let categorytrouvee = await CategorieModel.findOne({ where: { name: name } });
+    const {CategorieName,Categorydescription,Categorymetadescription,CategoryMetatitle,etatcategorie}= req.body ;
+
+    if(CategorieName){
+      let categorytrouvee = await CategorieModel.findOne({ where: { name: CategorieName } });
       if (categorytrouvee) {
         return res.status(404).json({ message: "Catégorie existe déjà !" });
 
       } 
-      const newcategory = await CategorieModel.create({ name: name ,description:description,metaDescription:metaDescription,metaTitle:metaTitle,etat:etat });
+      const newcategory = await CategorieModel.create({ name: CategorieName ,description:Categorydescription,metaDescription:Categorymetadescription,metaTitle:CategoryMetatitle,etat:etatcategorie });
       if(!newcategory)return  res.status(500).json({ message: "Erreur serveur  lors de la création du catégorie !" });
       return res.status(200).json({message : "Categorie ajoutée avec succée "});
     }
