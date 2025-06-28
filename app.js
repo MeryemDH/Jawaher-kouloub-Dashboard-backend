@@ -6,6 +6,8 @@ var logger = require('morgan');
 
 var usersroutes = require('./routes/users.routes');
 var categoriesroutes = require('./routes/categories.routes');
+var souscategoriesroutes = require('./routes/souscategories.routes');
+var citations = require('./routes/citations.routes');
 
 const sequelize = require("./BDconnection");
 require('./models/users.models') ;
@@ -30,6 +32,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static('uploads')); // Sert les fichiers dans le dossier "uploads"
 
 /*passport*/
 app.use(passport.initialize());
@@ -37,5 +40,7 @@ require('./security/passport')(passport) ;
 
 app.use('/api', usersroutes);
 app.use('/api/categories',categoriesroutes);
+app.use('/api/souscategories',souscategoriesroutes);
+app.use('/api/citations',citations);
 
 module.exports = app;

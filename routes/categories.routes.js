@@ -8,6 +8,7 @@ router.get('/category',passport.authenticate('jwt', { session: false }),inRole(R
 router.get('/',passport.authenticate('jwt', { session: false }),inRole(ROLES.ADMIN),GetCategories);
 router.post('/insertcategory',passport.authenticate('jwt', { session: false }),inRole(ROLES.ADMIN),InsertCategory);
 router.post('/rechercheCategories',passport.authenticate('jwt', { session: false }),RechercheCategories);
+
 module.exports = router;
 
 

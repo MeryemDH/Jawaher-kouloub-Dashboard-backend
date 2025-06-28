@@ -98,10 +98,12 @@ const RechercheCategories = async (req, res) => {
   }
 };
 
+
 module.exports = {
   GetCategory,
   GetCategories,
   InsertCategory,
-  RechercheCategories, 
+  RechercheCategories,
+  
 };
 
