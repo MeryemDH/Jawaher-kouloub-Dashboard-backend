@@ -5,11 +5,25 @@ const { Op } = require('sequelize');
 //  Obtenir toutes les sous-catégories
 const GetSousCategories = async (req, res) => {
   try {
-    const souscategories = await SousCategoriesModel.findAll();
+    const souscategories = await SousCategoriesModel.findAll({
+      attributes: ['name'], // uniquement le nom de la sous-catégorie
+      include: {
+        model: CategorieModel,
+        as: 'categorie',
+        attributes: ['name'], // uniquement le nom de la catégorie
+      }
+    });
+
     if (!souscategories || souscategories.length === 0) {
       return res.status(404).json({ message: "Aucune sous-catégorie trouvée." });
     }
-    res.status(200).json(souscategories.map(s => s.name));
+
+    const result = souscategories.map(souscat => ({
+      sousCategorie: souscat.name,
+      categorie: souscat.categorie?.name || null
+    }));
+
+    res.status(200).json(result);
   } catch (error) {
     res.status(500).json({
       message: "Erreur serveur lors de la récupération des sous-catégories.",

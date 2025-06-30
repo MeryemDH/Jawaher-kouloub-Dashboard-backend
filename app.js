@@ -14,6 +14,8 @@ require('./models/users.models') ;
 require('dotenv').config();
 const passport = require("passport") ;
 const cors = require('cors');
+const SousCategoriesModel = require('./models/SousCategoies.models');
+const CategorieModel = require('./models/Categories.models');
 var app = express();
 
 app.use(cors({
@@ -37,6 +39,18 @@ app.use('/uploads', express.static('uploads')); // Sert les fichiers dans le dos
 /*passport*/
 app.use(passport.initialize());
 require('./security/passport')(passport) ;
+
+// Une catégorie a plusieurs sous-catégories
+CategorieModel.hasMany(SousCategoriesModel, {
+  foreignKey: 'categoryId',
+  as: 'sousCategories',
+});
+
+// Une sous-catégorie appartient à une catégorie
+SousCategoriesModel.belongsTo(CategorieModel, {
+  foreignKey: 'categoryId',
+  as: 'categorie',
+});
 
 app.use('/api', usersroutes);
 app.use('/api/categories',categoriesroutes);
