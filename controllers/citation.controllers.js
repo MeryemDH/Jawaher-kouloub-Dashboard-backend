@@ -7,9 +7,9 @@ const path = require('path');
 const createCitationWithImage = async (req, res) => {
   try {
     const {
-      text,
-      sousCategoryName,
-      categoryName,
+      citation,
+      oldSousCategorieName,
+      oldCategorieName,
       description,
       metaDescription,
       metaTitle,
@@ -22,14 +22,14 @@ const createCitationWithImage = async (req, res) => {
     const file = req.file;
 
     // ✅ Vérification des champs obligatoires
-    if (!text || !sousCategoryName || !categoryName || !file) {
+    if (!citation || !oldSousCategorieName || !oldCategorieName || !file) {
       return res.status(400).json({
         error: "Les champs 'text', 'sousCategoryName', 'categoryName' et 'file' sont obligatoires."
       });
     }
 
     // ✅ Récupérer la catégorie
-    const category = await Categorie.findOne({ where: { name: categoryName } });
+    const category = await Categorie.findOne({ where: { name: oldCategorieName } });
     if (!category) {
       return res.status(404).json({ error: "Catégorie non trouvée." });
     }
@@ -37,7 +37,7 @@ const createCitationWithImage = async (req, res) => {
     // ✅ Récupérer la sous-catégorie liée à cette catégorie
     const sousCategory = await SousCategorie.findOne({
       where: {
-        name: sousCategoryName,
+        name: oldSousCategorieName,
         categoryId: category.id
       }
     });
@@ -47,8 +47,8 @@ const createCitationWithImage = async (req, res) => {
     }
 
     // ✅ Créer la citation
-    const citation = await Citations.create({
-      text,
+    const Citation = await Citations.create({
+      text:citation,
       description,
       metaDescription,
       metaTitle,
@@ -70,7 +70,7 @@ const createCitationWithImage = async (req, res) => {
 
     return res.status(201).json({
       message: 'Citation et image ajoutées avec succès',
-      citation,
+      Citation,
       image,
     });
 
