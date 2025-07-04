@@ -11,7 +11,6 @@ const Login = async (req, res) => {
             return res.status(400).json(errors);
         }
 
-        console.log(req.body.login);
         const user = await UserModel.findOne({ where: { login: req.body.login } });
 
         if (!user) {
@@ -25,7 +24,6 @@ const Login = async (req, res) => {
             return res.status(400).json(errors);
         }
 
-        
         const token = jwt.sign(
             {
                 id: user.id,
@@ -38,9 +36,16 @@ const Login = async (req, res) => {
             { expiresIn: '12h' }
         );
 
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production', // true si HTTPS
+            sameSite: 'strict',
+           
+        });
+
         return res.status(200).json({
             message: "Connexion réussie",
-            token: token
+            token :token
         });
 
     } catch (error) {
@@ -48,6 +53,17 @@ const Login = async (req, res) => {
     }
 };
 
+const profile = async (req, res) => {
+    res.status(200).json({
+            user: {
+                id: req.user.id,
+                name: req.user.name,
+                email: req.user.email,
+                role: req.user.role
+            }
+        });
+}
+
 module.exports = {
-    Login,
+    Login,profile
 };

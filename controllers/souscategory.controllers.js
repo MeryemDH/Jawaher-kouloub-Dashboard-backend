@@ -61,6 +61,7 @@ const GetSousCategory = async (req, res) => {
 // ✅ Insérer une nouvelle sous-catégorie
 const InsertSousCategory = async (req, res) => {
   try {
+  
     const {
       sousCategoryName,
       sousCategoryDescription,
