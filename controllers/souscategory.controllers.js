@@ -67,17 +67,17 @@ const InsertSousCategory = async (req, res) => {
       sousCategoryDescription,
       sousCategoryMetaDescription,
       sousCategoryMetaTitle,
-      etat,
+      etatsouscategorie,
       icon,
-      categoryName,
+      oldCategorieName,
     } = req.body;
 
-    if (!categoryName || !sousCategoryName) {
+    if (!oldCategorieName || !sousCategoryName) {
       return res.status(400).json({ message: "Le nom de la catégorie et de la sous-catégorie est requis." });
     }
 
     // Vérifie si la catégorie existe
-    const category = await CategorieModel.findOne({ where: { name: categoryName } });
+    const category = await CategorieModel.findOne({ where: { name: oldCategorieName } });
 
     if (!category) {
       return res.status(404).json({ message: "Catégorie non trouvée." });
@@ -101,7 +101,7 @@ const InsertSousCategory = async (req, res) => {
       description: sousCategoryDescription,
       metaDescription: sousCategoryMetaDescription,
       metaTitle: sousCategoryMetaTitle,
-      etat,
+      etat: etatsouscategorie,
       icon,
       categoryId: category.id,
     });

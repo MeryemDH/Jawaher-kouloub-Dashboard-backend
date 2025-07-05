@@ -54,8 +54,8 @@ const { Op } = require("sequelize");
   const InsertCategory=async(req , res) =>{
   try {
     const {CategorieName,Categorydescription,Categorymetadescription,CategoryMetatitle,etatcategorie}= req.body ;
-
     if(CategorieName){
+      
       let categorytrouvee = await CategorieModel.findOne({ where: { name: CategorieName } });
       if (categorytrouvee) {
         return res.status(404).json({ message: "Catégorie existe déjà !" });
@@ -98,12 +98,10 @@ const RechercheCategories = async (req, res) => {
   }
 };
 
-
 module.exports = {
   GetCategory,
   GetCategories,
   InsertCategory,
-  RechercheCategories,
-  
+  RechercheCategories, 
 };
 
