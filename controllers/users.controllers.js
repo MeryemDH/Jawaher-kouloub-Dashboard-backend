@@ -53,6 +53,20 @@ const Login = async (req, res) => {
     }
 };
 
+const logout = async (req, res) => {
+    try {
+        res.clearCookie('token', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict'
+        });
+
+        return res.status(200).json({ message: "Déconnexion réussie" });
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
 const profile = async (req, res) => {
     res.status(200).json({
             user: {
@@ -65,5 +79,8 @@ const profile = async (req, res) => {
 }
 
 module.exports = {
-    Login,profile
+    Login,
+    profile,
+    logout
 };
+

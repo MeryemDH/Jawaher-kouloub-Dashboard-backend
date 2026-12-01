@@ -16,6 +16,5 @@ const FindSingleProfile = async(req , res )=>{
 
 
 module.exports={
-    FindSingleProfile 
-    
+    FindSingleProfile     
 }

@@ -25,8 +25,7 @@ const CategorieModel = sequelize.define('Categories', {
         defaultValue:0,
     },
     etat : {
-       type: DataTypes.ENUM('publié', 'supprimé', 'non publié', 'archivé'),
-    },
+        type: DataTypes.ENUM('منشور على الموقع الإلكتروني', 'محذوف', 'غير منشور ', 'مؤرشف')    },
     nbPartages: {
         type: DataTypes.INTEGER,
         defaultValue:0,
