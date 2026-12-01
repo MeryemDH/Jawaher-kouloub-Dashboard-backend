@@ -1,12 +1,12 @@
-# Aweherkouloub Admin Dashboard
+# jaweherkouloub Admin Dashboard
 
-This is the repository for the **Aweherkouloub Admin Dashboard** backend application built with **Express.js** and **Sequelize** (MySQL).
+This is the repository for the **jaweherkouloub Admin Dashboard** backend application built with **Express.js** and **Sequelize** (MySQL).
 
 ---
 
 ## Useful links
 
-- [Git Repository](https://github.com/AmmarDalel/BE_Admin_Dashboard_aweherkouloub.git)
+- [GitHub Dashboard Frontend Repository](https://github.com/MeryemDH/Jawaher-kouloub-Dashboard.git)
 
 ---
 
@@ -73,8 +73,8 @@ mysql> CREATE DATABASE <database_name> CHARACTER SET utf8mb4 COLLATE utf8mb4_uni
 Clone this repository:
 
 ```
-$ git clone https://github.com/AmmarDalel/BE_Admin_Dashboard_aweherkouloub.git
-$ cd BE_Admin_Dashboard_aweherkouloub
+$ git clone https://github.com/MeryemDH/Jawaher-kouloub-Dashboard-backend.git
+$ cd Jawaher-kouloub-Dashboard-backend
 ```
 
 Install dependencies:
